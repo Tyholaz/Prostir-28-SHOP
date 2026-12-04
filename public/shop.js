@@ -39,7 +39,12 @@ function renderProducts() {
     });
     list.append(card);
   }
-  if(!subset.length) list.append(el('p','У цій категорії ще немає товарів.'));
+  if (!subset.length) {
+    const empty = el('div',undefined,'catalog-empty');
+    empty.append(el('strong',products.length ? 'У цій категорії поки порожньо' : 'Товарів поки немає'),
+      el('p',products.length ? 'Переглянь іншу категорію.' : 'Нові товари з’являться тут після публікації.'));
+    list.append(empty);
+  }
 }
 function renderCart(){
   const lines=document.querySelector('#cart-items'); lines.replaceChildren();

@@ -40,12 +40,15 @@ function editProduct(product){
 async function loadProducts(){
   const products=await api('/api/admin/products');
   const list=document.querySelector('#product-list');list.replaceChildren();
+  document.querySelector('#inventory-count').textContent = products.filter(product=>product.active).length + ' у каталозі';
+  if (!products.length) list.append(el('p','Додай перший товар, щоб він з’явився в каталозі.','inventory-empty'));
   for(const product of products){
     const row=el('article',undefined,'admin-item');
     const image=el('img');image.src=product.image;image.alt='';image.loading='lazy';
     const info=el('div');
-    info.append(el('strong',product.name),el('p',(product.active?'У каталозі':'Прихований')+
-      ' · '+(product.price===null?'Без ціни':money(product.price))+' · '+product.stock+' шт.'));
+    info.append(el('strong',product.name),
+      el('p',(product.price===null?'Без ціни':money(product.price))+' · '+product.stock+' шт.'),
+      el('span',product.active?'У каталозі':'Прихований',product.active?'stock-badge live':'stock-badge'));
     const edit=el('button','Редагувати','pill');
     edit.addEventListener('click',()=>editProduct(product));
     row.append(image,info,edit);list.append(row);

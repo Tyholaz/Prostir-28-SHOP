@@ -6,9 +6,9 @@
 <body><header><div class="wrap nav"><a class="brand" href="/"><img src="/assets/logo.webp" alt="" width="46" height="46">Простір 28</a>
 <nav><a href="/">Каталог</a><button id="logout" class="pill" hidden>Вийти</button><button id="theme-toggle" class="pill" type="button" aria-label="Увімкнути темну тему">☾</button></nav></div></header>
 <main class="wrap admin">
-<h1>Адмінка</h1>
+<div class="admin-banner"><div><p class="eyebrow">Магазин «Простір 28»</p><h1>Адмінка</h1></div></div>
 <p id="admin-message" role="status"></p>
-<form id="login" class="fields" hidden>
+<form id="login" class="fields admin-box" hidden>
 <label>Пароль адміністратора <input name="password" type="password" required autocomplete="current-password"></label>
 <button class="action">Увійти</button></form>
 <div id="dashboard" hidden>
@@ -29,7 +29,7 @@
 <label class="check"><input name="active" type="checkbox" checked> Показувати в каталозі</label>
 <div class="controls"><button class="action" type="submit">Зберегти товар</button><button id="new-product" type="button" class="pill">Новий товар</button></div>
 <p id="product-message" role="status"></p>
-</form><div id="product-list"></div>
+</form><div class="inventory-panel"><div class="section-head"><h3>Усі товари</h3><span id="inventory-count"></span></div><div id="product-list"></div></div>
 </div></section>
 <section id="orders" hidden><div class="section-head"><h2>Замовлення</h2><button id="reload-orders" class="pill">Оновити</button></div>
 <p id="orders-message" role="status"></p><div id="order-list"></div></section>
