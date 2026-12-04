@@ -166,3 +166,54 @@ figcaption { background: #10263a; border: 1px solid #507a91; }
   border:1px solid var(--rule);background:var(--map-base);border-radius:99px;margin-top:4px}
 .stock-badge.live{background:var(--map-wash);color:var(--map-pulse)}
 @media(max-width:620px){.hero{grid-template-columns:1fr;min-height:0}.hero-art{min-height:215px}.logo-frame{width:145px}}
+:root{--mark-image:url('assets/prostir-mark.png');--brand-gold:#ffc43d}
+.brand-mark,.logo-frame{display:block;background:#fff var(--mark-image) 51% 49% / 235% auto no-repeat}
+.brand-mark{width:44px;height:44px;aspect-ratio:1;flex:none;border:1px solid #c8dfec;border-radius:14px;box-shadow:0 3px 10px #07244218}
+.nav{min-height:76px}
+.nav nav{gap:clamp(12px,2.4vw,32px)}
+.hero{grid-template-columns:1.1fr .9fr;min-height:475px;margin-block:32px 66px;position:relative;
+  background:#081c31;border-color:#254563;color:#f1f8ff;box-shadow:0 18px 40px #081c312f}
+.hero .intro{padding:clamp(26px,5vw,68px)}
+.hero .hero-kicker{color:#9deeff;display:flex;align-items:center;gap:9px;letter-spacing:.035em}
+.hero-kicker::before{content:"";width:9px;height:9px;border-radius:50%;flex:none;background:var(--brand-gold);box-shadow:0 0 14px #ffc43d77}
+.hero h1{font-size:clamp(2.75rem,6.9vw,6.05rem);line-height:.98;letter-spacing:-.075em;margin-bottom:24px}
+.hero h1 span{color:#9beaff}
+.hero .intro>p:not(.eyebrow){color:#c6d9ec;max-width:27ch;font-size:1.12rem}
+.hero .action{background:var(--brand-gold);color:#121d32;border-color:#ffd98b;box-shadow:0 8px 24px #0004}
+.hero .action:hover{background:#ffda74}
+.hero-art{min-width:0;background:radial-gradient(ellipse at 58% 43%,#28a4ce44 0%,transparent 65%),
+  linear-gradient(115deg,#0b2439,#092034 63%,#061525)}
+.hero-art::before{inset:-52%;opacity:.9;background:
+  repeating-linear-gradient(0deg,transparent 0 39px,#71dfff42 40px 41px),
+  repeating-linear-gradient(90deg,transparent 0 61px,#78cbee31 62px 63px);
+  transform:perspective(550px) rotateX(34deg) rotateZ(-25deg)}
+.hero-art::after{width:145%;height:16%;left:-14%;top:58%;transform:rotate(-24deg);
+  border-block:1px solid #7cebff90;background:#84ecff11;box-shadow:0 0 26px #49d3ff35}
+.map-crosshair{position:absolute;width:min(84%,390px);aspect-ratio:1;border:1px dashed #91ebff53;border-radius:50%;
+  box-shadow:0 0 0 17px #83e7ff08,inset 0 0 52px #4bd7ff1a}
+.map-pin{position:relative;display:grid;place-items:center;z-index:1;width:clamp(170px,21vw,300px);aspect-ratio:1;
+  border-radius:28%;border:1px solid #a1f0ffb0;background:#163b55b0;padding:12px;
+  box-shadow:0 0 44px #44d2ff42,0 26px 46px #020911b0}
+.map-pin::after{content:"";position:absolute;bottom:-8px;left:calc(50% - 9px);width:17px;height:17px;
+  transform:rotate(45deg);background:#214c68;border-right:1px solid #a1f0ffb0;border-bottom:1px solid #a1f0ffb0}
+.logo-frame{z-index:1;width:100%;height:100%;border:0;box-shadow:none;border-radius:24%;transform:none}
+.catalog h2{font-size:clamp(2rem,4vw,3.5rem)}
+.catalog .filters{padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.catalog .filters button{min-height:44px}
+.catalog-empty{min-height:195px;padding:clamp(20px,4vw,44px);align-content:center;background:
+  radial-gradient(ellipse at 95% 5%,var(--map-wash),transparent 56%),var(--map-surface);border-style:solid}
+.catalog-empty strong{font-size:clamp(1.2rem,2vw,1.6rem)}
+.card-body{padding:clamp(12px,2vw,22px)}
+.about{border-inline-start:4px solid #e3aa25}
+.admin-banner{position:relative;overflow:hidden;color:#f1f8ff;background:
+  radial-gradient(ellipse at 90% 0%,#215978,#0c263f 58%,#081c31)}
+.admin-banner .eyebrow{color:#a1eaff}
+.admin-banner::after{content:"";position:absolute;pointer-events:none;inset:-55% -18% -55% 45%;opacity:.24;
+  background:repeating-linear-gradient(90deg,transparent 0 31px,#7eeaff 32px 33px);transform:rotate(-25deg)}
+@media(max-width:850px){.hero{min-height:365px}.hero h1{font-size:clamp(2.5rem,6.1vw,4rem)}}
+@media(max-width:620px){.nav{min-height:64px}.nav nav{gap:5px 9px}.brand-mark{width:34px;height:34px;border-radius:10px}
+  .hero{grid-template-columns:1fr;margin-block:16px 40px}.hero-art{min-height:200px}
+  .hero h1{font-size:clamp(2.35rem,10vw,3.6rem);margin-bottom:15px}
+  .hero .intro>p:not(.eyebrow){font-size:1rem}.map-pin{width:144px;padding:7px}.map-crosshair{width:205px}
+  .catalog-empty{min-height:155px}.about{border-inline-start-width:3px}}
+@media(max-width:385px){.nav a[href="#about"]{display:none}}
