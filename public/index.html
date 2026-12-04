@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Каталог мерчу Тернопільського академічного ліцею «Простір 28».">
+<title>Простір 28 — Каталог мерчу</title>
+<link rel="icon" href="assets/logo.webp">
+<link rel="stylesheet" href="style.css">
+<script src="loader.js" defer></script>
+<script src="theme.js" defer></script>
+</head>
+<body>
+<header id="top"><div class="wrap nav">
+  <a class="brand" href="#top"><img src="assets/logo.webp" alt="" width="46" height="46"><span>Простір 28</span></a>
+  <nav aria-label="Головна навігація"><a href="#catalog">Каталог</a><a href="#about">Про проєкт</a><button id="cart-open" type="button" class="pill" hidden>Кошик <span id="cart-count">0</span></button><button id="theme-toggle" class="pill" type="button" aria-label="Увімкнути темну тему">☾</button></nav>
+</div></header>
+<main>
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div class="intro">
+      <p class="eyebrow">Мерч Тернопільського академічного ліцею</p>
+      <h1 id="hero-title">Мерч<br>Простору 28<span>.</span></h1>
+      <p>Від наліпок до одягу. Речі з айдентикою ліцею для навчання і на щодень.</p>
+      <a class="action" href="#catalog">Переглянути каталог</a>
+    </div>
+    <figure><img src="assets/hero.webp" alt="Брендовані речі Простору 28 на столі біля вікна" fetchpriority="high"><figcaption>Макети команди «Простір 28»</figcaption></figure>
+  </section>
+  <section class="wrap catalog" id="catalog" aria-labelledby="catalog-title">
+    <div class="section-head"><h2 id="catalog-title">Колекція</h2><span id="count" aria-live="polite"></span></div>
+    <div class="filters" aria-label="Категорії колекції">
+      <button type="button" data-filter="all" aria-pressed="true">Усе</button>
+      <button type="button" data-filter="wear" aria-pressed="false">Одяг</button>
+      <button type="button" data-filter="accessories" aria-pressed="false">Аксесуари</button>
+      <button type="button" data-filter="stationery" aria-pressed="false">Канцелярія</button>
+    </div>
+    <div id="products" class="grid"></div>
+    <noscript>У колекції є футболка, шопер, кружка, наліпки, блокнот і брелоки. Увімкни JavaScript, щоб відкрити картки.</noscript>
+  </section>
+  <section class="wrap about" id="about" aria-labelledby="about-title">
+    <div><p class="eyebrow">Учнівський проєкт</p><h2 id="about-title">Мрій. Розвивайся. Дій.</h2></div>
+    <p>Ми зібрали макети мерчу ліцею в одному каталозі. У майбутньому учні зможуть обирати та замовляти речі через сайт.</p>
+  </section>
+</main>
+<footer><div class="wrap"><strong>Простір 28</strong><span><a id="admin-link" href="/admin" hidden>Адмінка</a></span></div></footer>
+<dialog id="product-dialog" aria-labelledby="product-name">
+  <form method="dialog"><button class="close" aria-label="Закрити картку" autofocus>×</button></form>
+  <img id="product-image" alt="">
+  <div class="details"><p class="eyebrow" id="product-category"></p><h2 id="product-name"></h2><p id="product-description"></p><p class="notice" id="product-price">Офлайн-перегляд каталогу</p><button id="add-product" class="action" type="button" hidden>Додати в кошик</button></div>
+</dialog>
+<dialog id="cart-dialog" aria-labelledby="cart-title">
+<form method="dialog"><button class="close" aria-label="Закрити кошик">×</button></form>
+<div class="details"><h2 id="cart-title">Кошик</h2><div id="cart-items"></div><strong id="cart-total"></strong>
+<form id="checkout" hidden><fieldset class="fields">
+<label>Ім’я <input name="customer" required maxlength="100" autocomplete="name"></label>
+<label>Телефон або Telegram <input name="contact" required maxlength="100"></label>
+<button type="submit" class="action">Оформити замовлення</button>
+</fieldset></form><p id="order-status" role="status"></p></div></dialog></body>
+</html>

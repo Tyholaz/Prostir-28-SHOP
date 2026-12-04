@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Адмінка · Простір 28</title><link rel="stylesheet" href="/style.css">
+<script src="/store.js" defer></script><script src="/admin.js" defer></script><script src="theme.js" defer></script>
+</head>
+<body><header><div class="wrap nav"><a class="brand" href="/"><img src="/assets/logo.webp" alt="" width="46" height="46">Простір 28</a>
+<nav><a href="/">Каталог</a><button id="logout" class="pill" hidden>Вийти</button><button id="theme-toggle" class="pill" type="button" aria-label="Увімкнути темну тему">☾</button></nav></div></header>
+<main class="wrap admin">
+<h1>Адмінка</h1>
+<p id="admin-message" role="status"></p>
+<form id="login" class="fields" hidden>
+<label>Пароль адміністратора <input name="password" type="password" required autocomplete="current-password"></label>
+<button class="action">Увійти</button></form>
+<div id="dashboard" hidden>
+<nav class="filters" aria-label="Розділи адмінки">
+<button type="button" data-panel="inventory" aria-pressed="true">Товари</button>
+<button type="button" data-panel="orders" aria-pressed="false">Замовлення</button></nav>
+<section id="inventory">
+<h2>Товари</h2>
+<div class="admin-grid">
+<form id="product-form" class="fields admin-box">
+<h3 id="product-heading">Новий товар</h3>
+<label>Назва <input name="name" required maxlength="100"></label>
+<label>Категорія <select name="category"><option value="wear">Одяг</option><option value="accessories">Аксесуари</option><option value="stationery">Канцелярія</option></select></label>
+<label>Опис <textarea name="description" required maxlength="1000" rows="3"></textarea></label>
+<label>Ціна, грн <input name="price" type="number" min="0" max="1000000" step="0.01" placeholder="Порожньо — без продажу"></label>
+<label>Залишок, шт. <input name="stock" type="number" min="0" max="100000" value="0" required></label>
+<label>Фото до 2 МБ <input name="photo" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+<label class="check"><input name="active" type="checkbox" checked> Показувати в каталозі</label>
+<div class="controls"><button class="action" type="submit">Зберегти товар</button><button id="new-product" type="button" class="pill">Новий товар</button></div>
+<p id="product-message" role="status"></p>
+</form><div id="product-list"></div>
+</div></section>
+<section id="orders" hidden><div class="section-head"><h2>Замовлення</h2><button id="reload-orders" class="pill">Оновити</button></div>
+<p id="orders-message" role="status"></p><div id="order-list"></div></section>
+</div></main></body></html>
