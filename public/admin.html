@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Адмінка · Простір 28</title><link rel="stylesheet" href="/style.css">
+<title>Адмінка · Простір 28</title><link rel="stylesheet" href="/style.css"><link rel="icon" type="image/svg+xml" href="/assets/prostir-icon.svg">
 <script src="/store.js" defer></script><script src="/admin.js" defer></script><script src="theme.js" defer></script>
 </head>
 <body><header><div class="wrap nav"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Простір 28</a>
@@ -16,20 +16,26 @@
 <button type="button" data-panel="inventory" aria-pressed="true">Товари</button>
 <button type="button" data-panel="orders" aria-pressed="false">Замовлення</button></nav>
 <section id="inventory">
-<h2>Товари</h2>
+<div class="inventory-heading"><div><h2>Товари</h2><p>Додавай товари й керуй їх наявністю.</p></div><button class="action" id="new-product" type="button">Додати товар</button></div>
 <div class="admin-grid">
-<form id="product-form" class="fields admin-box">
+<form id="product-form" class="fields admin-box" hidden>
 <h3 id="product-heading">Новий товар</h3>
-<label>Назва <input name="name" required maxlength="100"></label>
+<label>Назва <input name="name" placeholder="Наприклад, шопер «Простір 28»" required maxlength="100"></label>
+<label>Фото товару <input name="photo" type="file" accept="image/png,image/jpeg,image/webp" required><small>JPEG, PNG або WebP, до 2 МБ.</small></label>
 <label>Категорія <select name="category"><option value="wear">Одяг</option><option value="accessories">Аксесуари</option><option value="stationery">Канцелярія</option></select></label>
-<label>Опис <textarea name="description" required maxlength="1000" rows="3"></textarea></label>
-<label>Ціна, грн <input name="price" type="number" min="0" max="1000000" step="0.01" placeholder="Порожньо — без продажу"></label>
+<div class="field-pair">
+<label>Ціна, грн <input name="price" type="number" min="0" max="1000000" step="0.01" placeholder="Наприклад, 180"></label>
 <label>Залишок, шт. <input name="stock" type="number" min="0" max="100000" value="0" required></label>
-<label>Фото до 2 МБ <input name="photo" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+</div>
+<p class="form-hint">Вкажи ціну й кількість, щоб товар можна було замовити.</p>
+<details id="product-options">
+<summary>Опис і видимість</summary>
+<label>Опис <textarea name="description" maxlength="1000" rows="3" placeholder="Матеріал, розмір або інші деталі"></textarea></label>
 <label class="check"><input name="active" type="checkbox" checked> Показувати в каталозі</label>
-<div class="controls"><button class="action" type="submit">Зберегти товар</button><button id="new-product" type="button" class="pill">Новий товар</button></div>
+</details>
+<div class="controls"><button class="action" type="submit">Опублікувати товар</button><button id="cancel-product" type="button" class="pill">Закрити форму</button></div>
 <p id="product-message" role="status"></p>
-</form><div class="inventory-panel"><div class="section-head"><h3>Усі товари</h3><span id="inventory-count"></span></div><div id="product-list"></div></div>
+</form><div class="inventory-panel"><p id="inventory-message" role="status"></p><div class="section-head"><h3>Усі товари</h3><span id="inventory-count"></span></div><div id="product-list"></div></div>
 </div></section>
 <section id="orders" hidden><div class="section-head"><h2>Замовлення</h2><button id="reload-orders" class="pill">Оновити</button></div>
 <p id="orders-message" role="status"></p><div id="order-list"></div></section>

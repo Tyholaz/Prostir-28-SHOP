@@ -113,7 +113,7 @@ async function saveProduct(db,input, id) {
   if (current && input.expectedStock !== current.stock) fail('Залишок змінився. Онови список і відкрий товар повторно.', 409);
   if (id && !current) fail('Товар не знайдено.',404);
   const name = text(input.name, 100, 'Назва');
-  const description = text(input.description, 1000, 'Опис');
+  const description = input.description == null || (typeof input.description === 'string' && !input.description.trim()) ? '' : text(input.description, 1000, 'Опис');
   if (!categories.has(input.category)) fail('Обери категорію.');
   const price = input.price === null ? null : whole(input.price, 100_000_000, 'Ціна');
   const stock = whole(input.stock, 100_000, 'Залишок');

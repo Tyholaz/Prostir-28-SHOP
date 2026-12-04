@@ -3,6 +3,9 @@ const dashboard=document.querySelector('#dashboard');
 const logout=document.querySelector('#logout');
 const productForm=document.querySelector('#product-form');
 const globalMessage=document.querySelector('#admin-message');
+const inventoryMessage=document.querySelector('#inventory-message');
+const productOptions=document.querySelector('#product-options');
+const productSubmit=productForm.querySelector('button[type=submit]');
 const productMessage=document.querySelector('#product-message');
 const ordersMessage=document.querySelector('#orders-message');
 const statuses={new:'Нове',confirmed:'Підтверджено',completed:'Видано',cancelled:'Скасовано'};
@@ -23,18 +26,24 @@ function displayError(error,target){
 function resetProduct(){
   selectedId=undefined;
   productForm.reset();
+  productForm.hidden=true;
+  productOptions.open=false;
+  productSubmit.textContent='Опублікувати товар';
   productForm.elements.photo.required=true;
   document.querySelector('#product-heading').textContent='Новий товар';
   productMessage.textContent='';
 }
 function editProduct(product){
   resetProduct();
+  productForm.hidden=false;
+  productSubmit.textContent='Зберегти зміни';
   selectedId=product.id; expectedStock=product.stock;
   for(const field of ['name','category','description','stock']) productForm.elements[field].value=product[field];
   productForm.elements.price.value=product.price===null?'':product.price/100;
   productForm.elements.active.checked=Boolean(product.active);
   productForm.elements.photo.required=false;
   document.querySelector('#product-heading').textContent='Редагування товару';
+  productOptions.open=!product.active;
   productForm.elements.name.focus();
 }
 async function loadProducts(){
@@ -109,13 +118,23 @@ logout.addEventListener('click',async()=>{
   try{await api('/api/admin/logout','POST');signedIn(false);globalMessage.textContent='';}
   catch(error){displayError(error,globalMessage);}
 });
-document.querySelector('#new-product').onclick=resetProduct;
+document.querySelector('#new-product').onclick=()=>{
+  resetProduct();
+  inventoryMessage.textContent='';
+  productForm.hidden=false;
+  productForm.elements.name.focus();
+};
+document.querySelector('#cancel-product').onclick=()=>{
+  resetProduct();
+  document.querySelector('#new-product').focus();
+};
 productForm.addEventListener('submit',async event=>{
   event.preventDefault();
   const form=new FormData(productForm);
   const submit=productForm.querySelector('button[type=submit]');
   submit.disabled=true;
   productMessage.textContent='';
+  inventoryMessage.textContent='';
   try{
     const image=await readPhoto(form.get('photo'));
     const price=form.get('price');
@@ -123,7 +142,7 @@ productForm.addEventListener('submit',async event=>{
       price:price===''?null:Math.round(Number(price)*100),stock:Number(form.get('stock')),active:form.has('active'),image,expectedStock};
     await api('/api/admin/products'+(selectedId?'/'+selectedId:''),selectedId?'PUT':'POST',payload);
     resetProduct();await loadProducts();
-    productMessage.textContent='Товар збережено.';
+    inventoryMessage.textContent='Товар збережено.';
   }catch(error){displayError(error,productMessage);}
   finally{submit.disabled=false;}
 });

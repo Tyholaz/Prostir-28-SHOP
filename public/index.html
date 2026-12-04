@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Каталог мерчу Тернопільського академічного ліцею «Простір 28».">
 <title>Простір 28 — Каталог мерчу</title>
-<link rel="icon" href="assets/prostir-mark.png">
+<link rel="icon" type="image/svg+xml" href="assets/prostir-icon.svg">
 <link rel="stylesheet" href="style.css">
 <script src="loader.js" defer></script>
 <script src="theme.js" defer></script>
@@ -25,6 +25,11 @@
     </div>
     <div class="hero-art" aria-hidden="true"><div class="map-crosshair"></div><div class="map-pin"><span class="logo-frame"></span></div></div>
   </section>
+  <section class="wrap departments" aria-label="Категорії мерчу" hidden>
+    <button type="button" data-department="wear"><span class="department-icon" aria-hidden="true">👕</span><span><strong>Одяг</strong><small>Футболки та інший мерч</small></span></button>
+    <button type="button" data-department="accessories"><span class="department-icon" aria-hidden="true">✦</span><span><strong>Аксесуари</strong><small>Речі на щодень</small></span></button>
+    <button type="button" data-department="stationery"><span class="department-icon" aria-hidden="true">✎</span><span><strong>Канцелярія</strong><small>Для уроків і нотаток</small></span></button>
+  </section>
   <section class="wrap catalog" id="catalog" aria-labelledby="catalog-title">
     <div class="section-head"><h2 id="catalog-title">Каталог мерчу</h2><span id="count" aria-live="polite"></span></div>
     <div class="filters" aria-label="Категорії колекції">
@@ -37,11 +42,15 @@
     <noscript>Увімкни JavaScript, щоб переглянути каталог.</noscript>
   </section>
   <section class="wrap about" id="about" aria-labelledby="about-title">
-    <div><p class="eyebrow">Учнівський проєкт</p><h2 id="about-title">Мрій. Розвивайся. Дій.</h2></div>
-    <p>Каталог фірмових речей, який веде команда ліцею.</p>
+    <div><p class="eyebrow">Мерч «Простору 28»</p><h2 id="about-title">Як замовити</h2></div>
+    <ol class="order-guide">
+      <li><strong>Обери товар</strong><span>Відкрий картку й додай товар до кошика.</span></li>
+      <li><strong>Залиш контакт</strong><span>Вкажи телефон або Telegram під час оформлення.</span></li>
+      <li><strong>Домовся про отримання</strong><span>Команда зв’яжеться з тобою, щоб підтвердити замовлення.</span></li>
+    </ol>
   </section>
 </main>
-<footer><div class="wrap"><strong>Простір 28</strong><span><a id="admin-link" href="/admin" hidden>Адмінка</a></span></div></footer>
+<footer><div class="wrap"><strong>Простір 28</strong><span></span></div></footer>
 <dialog id="product-dialog" aria-labelledby="product-name">
   <form method="dialog"><button class="close" aria-label="Закрити картку" autofocus>×</button></form>
   <img id="product-image" alt="">

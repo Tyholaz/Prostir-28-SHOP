@@ -32,6 +32,7 @@ function renderProducts() {
       document.querySelector('#product-name').textContent=p.name;
       document.querySelector('#product-category').textContent=categoriesLabel[p.category];
       document.querySelector('#product-description').textContent=p.description;
+      document.querySelector('#product-description').hidden=!p.description;
       document.querySelector('#product-price').textContent=available(p)?money(p.price)+' · '+p.stock+' шт.':
         p.price===null?'Незабаром у продажу':'Немає в наявності';
       document.querySelector('#add-product').hidden=!available(p);
@@ -72,11 +73,20 @@ function renderCart(){
   try{localStorage.setItem('prostir-cart',JSON.stringify([...cart]));}catch{}
 }
 async function refresh(){products=await api('/api/products');renderProducts();renderCart();}
-for(const button of document.querySelectorAll('[data-filter]')) button.addEventListener('click',()=>{
+const filterButtons = [...document.querySelectorAll('[data-filter]')];
+for(const button of filterButtons) button.addEventListener('click',()=>{
   filter=button.dataset.filter;
   for(const item of document.querySelectorAll('[data-filter]')) item.setAttribute('aria-pressed',String(item===button));
   renderProducts();
 });
+for (const department of document.querySelectorAll('[data-department]')) {
+  department.addEventListener('click',()=>{
+    const button = filterButtons.find(item=>item.dataset.filter===department.dataset.department);
+    button.click();
+    button.focus({preventScroll:true});
+    document.querySelector('#catalog').scrollIntoView();
+  });
+}
 document.querySelector('#cart-open').onclick=()=>cartDialog.showModal();
 document.querySelector('#add-product').onclick=()=>{
   if(busy)return;
@@ -106,5 +116,5 @@ form.addEventListener('submit',async event=>{
     busy=false;form.querySelector('fieldset').disabled=false;renderCart();
   }
 });
-refresh().then(()=>{document.querySelector('#cart-open').hidden=false;})
+refresh().then(()=>{document.querySelector('#cart-open').hidden=false;document.querySelector('.departments').hidden=false;})
   .catch(()=>list.replaceChildren(el('p','Каталог недоступний. Онови сторінку.')));
