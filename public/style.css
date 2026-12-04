@@ -217,3 +217,19 @@ figcaption { background: #10263a; border: 1px solid #507a91; }
   .hero .intro>p:not(.eyebrow){font-size:1rem}.map-pin{width:144px;padding:7px}.map-crosshair{width:205px}
   .catalog-empty{min-height:155px}.about{border-inline-start-width:3px}}
 @media(max-width:385px){.nav a[href="#about"]{display:none}}
+@font-face{font-family:"Montserrat Alternates";src:url("assets/fonts/MontserratAlternates-Medium.ttf") format("truetype");font-style:normal;font-weight:400 500;font-display:swap}
+@font-face{font-family:"Montserrat Alternates";src:url("assets/fonts/MontserratAlternates-SemiBold.ttf") format("truetype");font-style:normal;font-weight:501 699;font-display:swap}
+@font-face{font-family:"Montserrat Alternates";src:url("assets/fonts/MontserratAlternates-Bold.ttf") format("truetype");font-style:normal;font-weight:700 900;font-display:swap}
+:root{font-family:"Montserrat Alternates","Segoe UI",system-ui,sans-serif}
+.hero h1{font-size:clamp(2.5rem,5.7vw,5.4rem);letter-spacing:-.064em}
+h2,.admin h1{letter-spacing:-.045em}
+.hero .hero-kicker{letter-spacing:.01em}
+.filters button,.pill{border-radius:7px 14px;font-weight:600}
+:root[data-theme="dark"] .pill,:root[data-theme="dark"] .filters button:not([aria-pressed="true"]){background:#102942}
+:root[data-theme="dark"] .pill:hover,:root[data-theme="dark"] .filters button:not([aria-pressed="true"]):hover{background:#214664}
+:root[data-theme="dark"] .filters button[aria-pressed="true"]{border-color:#52e8ff;box-shadow:0 0 12px #1cdaff45}
+:root[data-theme="dark"] .admin-banner,:root[data-theme="dark"] .catalog-empty{border-bottom-color:#9866d6}
+.map-pin{border-color:#71edff;border-bottom-color:#ba83f3;box-shadow:0 0 34px #44d2ff42,0 18px 38px #020911a0}
+#theme-toggle{border-radius:50%}
+@media(max-width:850px){.hero h1{font-size:clamp(2.2rem,5.5vw,3.5rem)}}
+@media(max-width:620px){.hero h1{font-size:clamp(2.12rem,9vw,3.4rem)}}
